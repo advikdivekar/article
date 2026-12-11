@@ -198,7 +198,7 @@ def v_push():
     dial.text(0.35, -0.65, "alarm", fontsize=19, color=INK2, family=SERIF, fontstyle="italic", ha="center")
     card = fig.add_axes([0.27, 0.15, 0.66, 0.58])
     card.axis("off")
-    card.add_patch(plt.Rectangle((0, 0), 1, 1, transform=card.transAxes, facecolor="#EFE7D6", edgecolor=HAIR, lw=1.5))
+    card.add_patch(plt.Rectangle((0, 0), 1, 1, transform=card.transAxes, facecolor="#F3F6F3", edgecolor=HAIR, lw=1.5))
     label = card.text(0.04, 0.9, "", fontsize=19, color=INK2, family=SERIF, fontstyle="italic", transform=card.transAxes, va="top")
     body = card.text(0.04, 0.78, "", fontsize=22, color=INK, family="Menlo", transform=card.transAxes, va="top", linespacing=1.55)
     cap = caption(fig, y=0.065)

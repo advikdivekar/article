@@ -1,4 +1,4 @@
-"""One visual language for every figure and video in the article: warm paper, ink, one serif."""
+"""One visual language for every figure and video in the article: white paper, green-black ink, one serif."""
 from pathlib import Path
 
 import matplotlib as mpl
@@ -6,10 +6,10 @@ import matplotlib as mpl
 UNC = Path(__file__).resolve().parents[2] / "uncensored"   # the research repo (data source)
 OUT = Path(__file__).resolve().parents[1] / "assets"
 
-PAPER = "#F6F0E4"
-INK = "#2A2620"
-INK2 = "#6E665A"
-HAIR = "#DDD3C0"
+PAPER = "#FFFFFF"
+INK = "#1C2420"
+INK2 = "#5B6862"
+HAIR = "#E1E7E2"
 BLUE = "#2C6CB0"     # truth / answered
 RUST = "#B8552B"     # alarm / refused / false
 DEEP_RUST = "#A8432A"

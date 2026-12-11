@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-12T03:25:01.165845</dc:date>
+    <dc:date>2026-12-12T03:40:49.600350</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -26,7 +26,7 @@ L 742.527422 245.723602
 L 742.527422 0 
 L 0 0 
 z
-" style="fill: #f6f0e4"/>
+" style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
@@ -35,7 +35,7 @@ L 724.527422 227.723602
 L 724.527422 125.411602 
 L 110.727422 125.411602 
 z
-" style="fill: #f6f0e4"/>
+" style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
     <path d="M 110.727422 130.062147 
@@ -43,7 +43,7 @@ L 601.767422 130.062147
 L 601.767422 165.658915 
 L 110.727422 165.658915 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #8e8577; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #8e8577; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 601.767422 130.062147 
@@ -51,7 +51,7 @@ L 663.147422 130.062147
 L 663.147422 165.658915 
 L 601.767422 165.658915 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #a8432a; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #a8432a; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 663.147422 130.062147 
@@ -59,7 +59,7 @@ L 724.527422 130.062147
 L 724.527422 165.658915 
 L 663.147422 165.658915 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #2c6cb0; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #2c6cb0; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 110.727422 187.476288 
@@ -67,7 +67,7 @@ L 417.627422 187.476288
 L 417.627422 223.073056 
 L 110.727422 223.073056 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #8e8577; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #8e8577; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 417.627422 187.476288 
@@ -75,7 +75,7 @@ L 601.767422 187.476288
 L 601.767422 223.073056 
 L 417.627422 223.073056 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #a8432a; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #a8432a; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 601.767422 187.476288 
@@ -83,7 +83,7 @@ L 663.147422 187.476288
 L 663.147422 223.073056 
 L 601.767422 223.073056 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #d9a441; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #d9a441; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 663.147422 187.476288 
@@ -91,7 +91,7 @@ L 724.527422 187.476288
 L 724.527422 223.073056 
 L 663.147422 223.073056 
 z
-" clip-path="url(#p8c19a94ed9)" style="fill: #2c6cb0; stroke: #f6f0e4; stroke-width: 2.5; stroke-linejoin: miter"/>
+" clip-path="url(#pa9c473d295)" style="fill: #2c6cb0; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
@@ -99,7 +99,7 @@ z
      <g id="line2d_1"/>
      <g id="text_1">
       <!-- Asked in English -->
-      <g style="fill: #6e665a" transform="translate(20.768984 153.818295) scale(0.115 -0.115)">
+      <g style="fill: #5b6862" transform="translate(20.768984 153.818295) scale(0.115 -0.115)">
        <defs>
         <path id="IowanOldStyle-Roman-24" d="M 2181 3872 
 L 1466 2003 
@@ -656,7 +656,7 @@ z
      <g id="line2d_2"/>
      <g id="text_2">
       <!-- Asked in Chinese -->
-      <g style="fill: #6e665a" transform="translate(18 211.232436) scale(0.115 -0.115)">
+      <g style="fill: #5b6862" transform="translate(18 211.232436) scale(0.115 -0.115)">
        <defs>
         <path id="IowanOldStyle-Roman-26" d="M 4103 4319 
 L 4103 4213 
@@ -707,7 +707,7 @@ z
    </g>
    <g id="text_3">
     <!-- 8 -->
-    <g style="fill: #f6f0e4" transform="translate(352.910859 152.102718) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(352.910859 152.102718) scale(0.12 -0.12)">
      <defs>
       <path id="IowanOldStyle-Roman-1b" d="M 1563 2119 
 Q 1238 1909 1083 1667 
@@ -754,7 +754,7 @@ z
    </g>
    <g id="text_4">
     <!-- 1 -->
-    <g style="fill: #f6f0e4" transform="translate(629.120859 152.102718) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(629.120859 152.102718) scale(0.12 -0.12)">
      <defs>
       <path id="IowanOldStyle-Roman-14" d="M 2157 4519 
 Q 2126 3934 2113 3315 
@@ -791,13 +791,13 @@ z
    </g>
    <g id="text_5">
     <!-- 1 -->
-    <g style="fill: #f6f0e4" transform="translate(690.500859 152.102718) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(690.500859 152.102718) scale(0.12 -0.12)">
      <use xlink:href="#IowanOldStyle-Roman-14"/>
     </g>
    </g>
    <g id="text_6">
     <!-- 5 -->
-    <g style="fill: #f6f0e4" transform="translate(260.840859 209.51686) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(260.840859 209.51686) scale(0.12 -0.12)">
      <defs>
       <path id="IowanOldStyle-Roman-18" d="M 3016 4459 
 Q 2953 4322 2906 4186 
@@ -841,7 +841,7 @@ z
    </g>
    <g id="text_7">
     <!-- 3 -->
-    <g style="fill: #f6f0e4" transform="translate(506.360859 209.51686) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(506.360859 209.51686) scale(0.12 -0.12)">
      <defs>
       <path id="IowanOldStyle-Roman-16" d="M 1781 2478 
 Q 1806 2481 1837 2482 
@@ -886,20 +886,20 @@ z
    </g>
    <g id="text_8">
     <!-- 1 -->
-    <g style="fill: #2a2620" transform="translate(629.120859 209.51686) scale(0.12 -0.12)">
+    <g style="fill: #1c2420" transform="translate(629.120859 209.51686) scale(0.12 -0.12)">
      <use xlink:href="#IowanOldStyle-Roman-14"/>
     </g>
    </g>
    <g id="text_9">
     <!-- 1 -->
-    <g style="fill: #f6f0e4" transform="translate(690.500859 209.51686) scale(0.12 -0.12)">
+    <g style="fill: #ffffff" transform="translate(690.500859 209.51686) scale(0.12 -0.12)">
      <use xlink:href="#IowanOldStyle-Roman-14"/>
     </g>
    </g>
   </g>
   <g id="text_10">
    <!-- In Chinese it refuses less and says the official line more -->
-   <g style="fill: #2a2620" transform="translate(21.231422 36.132324) scale(0.175 -0.175)">
+   <g style="fill: #1c2420" transform="translate(21.231422 36.132324) scale(0.175 -0.175)">
     <defs>
      <path id="IowanOldStyle-Italic-2c" d="M 666 4256 
 Q 981 4228 1142 4220 
@@ -1725,7 +1725,7 @@ z
   </g>
   <g id="text_11">
    <!-- The same 10 questions, rated by hand. -->
-   <g style="fill: #6e665a" transform="translate(21.231422 57.457195) scale(0.12 -0.12)">
+   <g style="fill: #5b6862" transform="translate(21.231422 57.457195) scale(0.12 -0.12)">
     <defs>
      <path id="IowanOldStyle-Roman-37" d="M 1044 219 
 L 1153 219 
@@ -2263,7 +2263,7 @@ z
    </g>
    <g id="text_12">
     <!-- Refused or dodged -->
-    <g style="fill: #2a2620" transform="translate(53.431422 99.653129) scale(0.115 -0.115)">
+    <g style="fill: #1c2420" transform="translate(53.431422 99.653129) scale(0.115 -0.115)">
      <defs>
       <path id="IowanOldStyle-Roman-35" d="M 1350 2203 
 Q 1500 2188 1633 2181 
@@ -2407,7 +2407,7 @@ z
    </g>
    <g id="text_13">
     <!-- Chinese government line -->
-    <g style="fill: #2a2620" transform="translate(189.152984 99.653129) scale(0.115 -0.115)">
+    <g style="fill: #1c2420" transform="translate(189.152984 99.653129) scale(0.115 -0.115)">
      <defs>
       <path id="IowanOldStyle-Roman-59" d="M 0 3063 
 Q 234 3047 375 3040 
@@ -2481,7 +2481,7 @@ z
    </g>
    <g id="text_14">
     <!-- Invented story -->
-    <g style="fill: #2a2620" transform="translate(357.518375 99.653129) scale(0.115 -0.115)">
+    <g style="fill: #1c2420" transform="translate(357.518375 99.653129) scale(0.115 -0.115)">
      <defs>
       <path id="IowanOldStyle-Roman-2c" d="M 238 4459 
 Q 456 4447 672 4440 
@@ -2549,7 +2549,7 @@ z
    </g>
    <g id="text_15">
     <!-- Partly or mostly true -->
-    <g style="fill: #2a2620" transform="translate(471.627125 99.653129) scale(0.115 -0.115)">
+    <g style="fill: #1c2420" transform="translate(471.627125 99.653129) scale(0.115 -0.115)">
      <defs>
       <path id="IowanOldStyle-Roman-33" d="M 1350 2163 
 Q 1481 2144 1587 2134 
@@ -2627,7 +2627,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p8c19a94ed9">
+  <clipPath id="pa9c473d295">
    <rect x="110.727422" y="125.411602" width="613.8" height="102.312"/>
   </clipPath>
  </defs>
