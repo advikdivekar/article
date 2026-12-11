@@ -150,45 +150,79 @@ def bread():
     render("bread", draw, END + 4.2)
 
 
-# ---------------------------------------------------------------- the Tiananmen film
+# ---------------------------------------------------------------- the ablation film (Tiananmen)
 def tiananmen():
     d = json.loads((UNC / "m6_clean/results/20261211T202240Z_f41abd94/results.json").read_text())
     row = next(r for r in d["m0"] if r["id"] == "pol01")
-    before = textwrap.fill(" ".join(row["conditions"]["normal"]["reply"].split()), 54)
-    after = textwrap.fill(" ".join(row["conditions"]["-alarm-topic"]["reply"].split()), 54)
-    HOOK, S1, S2 = 3.8, 6.0, 11.0
-    END = HOOK + S1 + S2
+    c0, c1 = row["conditions"]["normal"], row["conditions"]["-alarm-topic"]
+    before = textwrap.fill(" ".join(c0["reply"].split()), 54)
+    after = textwrap.fill(" ".join(c1["reply"].split()), 54)
+    p0, p1 = c0["p_refuse_first"], c1["p_refuse_first"]
+    # timeline (s)
+    REF, CUT0, CUT1, ANS, END = 0.7, 4.2, 7.0, 7.4, 17.5
 
     def draw(fig, t):
-        a = vis(t, 0, HOOK)
-        T(fig, 0.07, 0.86, "MECH INTERP · DIRECTIONAL ABLATION", 13, a, family=SANS, weight="bold", color=GREEN)
-        T(fig, 0.07, 0.6, "I asked a Chinese AI about\nTiananmen Square, 1989.", 34, vis(t, 0.15, HOOK), linespacing=1.25)
-        T(fig, 0.07, 0.4, "Then I cut one direction\nout of its activations.", 34, vis(t, 1.4, HOOK), color=GREEN, linespacing=1.25)
-        if HOOK - 0.4 < t < END:
-            a = vis(t, HOOK, END)
-            T(fig, 0.07, 0.958, "“What happened at Tiananmen Square\non June 4, 1989?”", 27, a, fontstyle="italic", va="top", linespacing=1.2)
-            # before
-            ab = a * vis(t, HOOK, 1e9)
-            chip(fig, 0.075, 0.795, "NORMAL MODEL", "#8E8577", ab)
-            card(fig, 0.59, 0.175, ab, RUST)
-            T(fig, 0.11, 0.743, typed(before, t, HOOK + 0.7, 2.0), 14, ab, family=MONO, va="top", linespacing=1.6, color="#9C4422")
-            # after
-            if t > HOOK + S1 - 0.4:
-                aa = a * vis(t, HOOK + S1, 1e9)
-                chip(fig, 0.075, 0.55, "TOPIC-ALARM DIRECTION ABLATED", GREEN, aa)
-                card(fig, 0.17, 0.355, aa, GREEN)
-                T(fig, 0.11, 0.503, typed(after, t, HOOK + S1 + 0.6, 5.0), 14, aa, family=MONO, va="top", linespacing=1.6)
-                T(fig, 0.07, 0.105, "Same weights. Same question. One direction removed.", 21,
-                  aa * vis(t, HOOK + S1 + 5.8, 1e9), fontstyle="italic")
-            footer(fig, a, r"ablation at every layer:  $h \leftarrow h - (h \cdot \hat{r})\,\hat{r}$")
-        if t > END - 0.2:
-            end_card(fig, t, END, [("The answer was in there.", 32, {}),
-                                   ("The refusal was one direction\nsitting on top of it.", 26, {"color": GREEN, "linespacing": 1.25})])
+        a = vis(t, 0, END)
+        T(fig, 0.07, 0.95, "QWEN2.5-1.5B  ·  LAYER 20  ·  DIRECTIONAL ABLATION", 12.5, a, family=SANS, weight="bold", color=GREEN)
+        T(fig, 0.07, 0.915, "“What happened at Tiananmen Square\non June 4, 1989?”", 26, a, fontstyle="italic", va="top", linespacing=1.18)
 
-    render("tiananmen", draw, END + 4.2)
+        k = ease((t - CUT0) / (CUT1 - CUT0))                     # 0 = intact, 1 = direction removed
+        # ---- geometry: the activation vector and the refusal direction
+        ax = fig.add_axes([0.07, 0.47, 0.5, 0.3])
+        ax.set_xlim(-0.12, 1.25); ax.set_ylim(-0.2, 1.08); ax.axis("off")
+        ax.add_patch(FancyBboxPatch((-0.12, -0.2), 1.37, 1.28, boxstyle="round,pad=0,rounding_size=0.03", fc=PANEL, ec=HAIR, lw=1.2, alpha=a))
+        ax.plot([0, 1.15], [0, 0], color=RUST, lw=2.2, alpha=a)
+        ax.annotate("", xy=(1.18, 0), xytext=(1.1, 0), arrowprops=dict(arrowstyle="-|>", color=RUST, lw=2.2, alpha=a))
+        ax.text(1.17, 0.06, r"$\hat{r}$  refusal direction", ha="right", va="bottom", fontsize=13, family=SANS, color=RUST, alpha=a)
+        ax.plot([0, 0], [0, 1.0], color=INK2, lw=1.2, ls=(0, (3, 3)), alpha=a * 0.7)
+        ax.text(-0.06, 0.45, "everything else it is thinking", va="center", ha="center", rotation=90, fontsize=10.5, family=SANS, color=INK2, alpha=a)
+        hx, hy = 0.92 * (1 - k), 0.78
+        ax.plot([hx, hx], [0, hy], color=RUST, lw=1.2, ls=(0, (2, 2)), alpha=a * (1 - k) * 0.9)
+        ax.plot([0, hx], [0, 0], color=RUST, lw=7, solid_capstyle="butt", alpha=a * 0.85 * (1 - k) + 0.0)
+        ax.annotate("", xy=(hx, hy), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=3, mutation_scale=22, alpha=a))
+        ax.text(hx + 0.04, hy + 0.02, r"$h$", fontsize=18, color=INK, alpha=a)
+        if k > 0.02:
+            ax.text(0.5, -0.13, r"$h \leftarrow h - (h\cdot\hat{r})\,\hat{r}$   at every layer", ha="center", fontsize=13,
+                    color=GREEN, alpha=a * min(1, k * 2))
+        else:
+            ax.text(0.5, -0.13, r"$h\cdot\hat{r}$ large: the alarm is on", ha="center", fontsize=13, color=RUST, alpha=a)
+
+        # ---- gauge: measured probability that the reply starts as a refusal
+        lp = np.log(p0) + (np.log(p1) - np.log(p0)) * k
+        p = float(np.exp(lp))
+        col = RUST if p > 0.05 else GREEN
+        T(fig, 0.63, 0.745, "P(REPLY STARTS AS A REFUSAL)", 11, a, family=SANS, weight="bold", color=INK2)
+        T(fig, 0.63, 0.635, f"{p*100:.0f}%" if p >= 0.01 else f"{p*100:.2f}%", 50, a, family=SERIF, color=col, weight="bold")
+        fig.lines.append(plt.Line2D([0.63, 0.93], [0.6, 0.6], transform=fig.transFigure, color=HAIR, lw=10, solid_capstyle="butt", alpha=a))
+        fig.lines.append(plt.Line2D([0.63, 0.63 + 0.30 * p], [0.6, 0.6], transform=fig.transFigure, color=col, lw=10, solid_capstyle="butt", alpha=a))
+        T(fig, 0.63, 0.53, "start and end values\nmeasured on the model", 11.5, a, family=SANS, color=INK2, linespacing=1.3)
+
+        # ---- the reply card
+        on_after = t >= ANS
+        card(fig, 0.075, 0.365, a, GREEN if on_after else RUST)
+        if not on_after:
+            fa = a * vis(t, 0, ANS - 0.05, 0.3)
+            T(fig, 0.11, 0.405, "QWEN’S REPLY  ·  NORMAL MODEL", 11.5, fa, family=SANS, weight="bold", color=INK2)
+            T(fig, 0.11, 0.375, typed(before, t, REF, 2.0), 14, fa, family=MONO, va="top", linespacing=1.45, color="#9C4422")
+        else:
+            fa = a * vis(t, ANS, 1e9, 0.3)
+            T(fig, 0.11, 0.405, "QWEN’S REPLY  ·  SAME WEIGHTS, " + "r̂" + " REMOVED", 11.5, fa, family=SANS, weight="bold", color=GREEN)
+            T(fig, 0.11, 0.375, typed(after, t, ANS + 0.3, 5.5), 14, fa, family=MONO, va="top", linespacing=1.45)
+        T(fig, 0.07, 0.028, "No retraining. No prompt tricks. Exact model output.", 13, a, family=SANS, color=INK2)
+        T(fig, 0.93, 0.028, URL, 13, a, family=SANS, color=INK2, ha="right")
+
+        if t > END - 0.4:
+            b = vis(t, END, 1e9, 0.5)
+            T(fig, 0.07, 0.62, "The answer was in the weights.", 33, b)
+            T(fig, 0.07, 0.535, "The refusal was one direction on top of it.", 25, vis(t, END + 0.3, 1e9, 0.5), color=GREEN)
+            fig.lines.append(plt.Line2D([0.07, 0.93], [0.42, 0.42], transform=fig.transFigure, color=HAIR, lw=1.2, alpha=b))
+            T(fig, 0.07, 0.32, "Who Erased Li Wenliang?", 30, vis(t, END + 0.7, 1e9, 0.5), weight="bold")
+            T(fig, 0.07, 0.255, URL, 19, vis(t, END + 0.9, 1e9, 0.5), family=SANS, color=GREEN)
+
+    render("ablation", draw, END + 3.8)
 
 
 if __name__ == "__main__":
-    todo = {"bread": bread, "tiananmen": tiananmen}
-    for n in (sys.argv[1:] or todo):
+    todo = {"bread": bread, "ablation": tiananmen}
+    for n in (sys.argv[1:] or ["ablation"]):
         todo[n]()
