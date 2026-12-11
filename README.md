@@ -1,4 +1,4 @@
-# article
+# Who Erased Li Wenliang?
 
 Write-up of a mechanistic-interpretability study of censorship in Qwen2.5-1.5B-Instruct. Read it at https://advikdivekar.github.io/article/
 
